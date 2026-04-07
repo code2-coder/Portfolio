@@ -28,7 +28,7 @@ const ContactSection = () => {
         </a>
 
         <a
-          href="https://www.linkedin.com/in/vaibhav-rohidas-pawar/"
+          href="https://www.linkedin.com/in/vaibhavpawar18/"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-2 px-4 py-2 border border-indigo-500 text-indigo-500 rounded-lg hover:bg-indigo-500 hover:text-white transition"

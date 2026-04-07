@@ -2,130 +2,173 @@ import { Github, ExternalLink } from "lucide-react";
 
 const projects = [
   {
-    title: "E-Commerce Platform",
+    title: "Delivix – Full Stack E-Commerce Platform",
+
     description:
-      "A full-featured online shopping platform with payment integration, inventory management, and analytics.",
+      "A scalable e-commerce platform for tech products with secure authentication and smooth user experience.",
+
     image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
-    tech: ["React", "Node.js", "PostgreSQL", "Stripe"],
-    demo: "https://example.com/ecommerce-demo",
-    code: "https://github.com/yourusername/ecommerce-project",
+
+    techStack: {
+      frontend: ["React", "Tailwind CSS", "Redux", "Axios", "React Router"],
+      backend: ["Node.js", "Express.js",],
+      database: ["MongoDB"],
+      auth: ["JWT"],
+    },
+
+    features: [
+      "Authentication System",
+      "Cart & Checkout",
+      "Admin Dashboard",
+      "Responsive Design",
+      "Product Management",
+      "Secure Payment Integration 💳",
+      ""
+    ],
+
+    demo: "https://www.delivix.in/",
+    code: "https://github.com/code2-coder/Delivix-backend-fullStact",
   },
   {
-    title: "Design System",
+    title: "Shreesha Infotech – Frontend Website",
+
     description:
-      "A comprehensive component library and design system used across multiple products.",
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475",
-    tech: ["React", "TypeScript", "Storybook", "Tailwind"],
-    demo: "https://example.com/design-system",
-    code: "https://github.com/yourusername/design-system",
-  },
-  {
-    title: "Mobile Fitness App",
-    description:
-      "Cross-platform fitness tracking app with workout plans, progress tracking, and social features.",
-    image: "https://images.unsplash.com/photo-1603791440384-56cd371ee9a7",
-    tech: ["React Native", "Firebase", "Redux", "REST API"],
-    demo: "https://example.com/fitness-app",
-    code: "https://github.com/yourusername/fitness-app",
-  },
-  {
-    title: "Portfolio Website",
-    description:
-      "Personal portfolio website showcasing projects, skills, and experience.",
-    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085",
-    tech: ["React", "Tailwind", "Vite"],
-    demo: "https://example.com/portfolio",
-    code: "https://github.com/yourusername/portfolio",
-  },
+      "Designed and developed a modern, responsive business website for Shreesha Infotech with a clean UI and smooth user experience. Focused on performance, accessibility, and professional design.",
+
+    image: "https://images.unsplash.com/photo-1492724441997-5dc865305da7",
+
+    techStack: {
+      frontend: ["React", "Tailwind CSS"],
+      backend: [],
+      database: [],
+      auth: [],
+    },
+
+    features: [
+      "Modern UI/UX Design",
+      "Fully Responsive Layout",
+      "Smooth Scrolling & Navigation",
+      "Clean Component-Based Structure",
+      "Fast Loading Performance",
+    ],
+
+    demo: "https://www.shreeshainfotech.in/",
+    code: "https://github.com/code2-coder/shreesha-infotech-system",
+  }
 ];
 
 const Project = () => {
   return (
-    <section id="projects" className="py-20 bg-white">
+    <section id="projects" className="py-20 bg-gray-50">
 
       {/* Heading */}
       <div className="text-center mb-14">
-        <h2 className="text-2xl font-semibold text-indigo-600 mb-3">
+        <h2 className="text-3xl font-bold text-gray-800 mb-3">
           Featured Projects
         </h2>
         <p className="text-gray-500 max-w-xl mx-auto">
-          Here are some of my recent projects that showcase my skills and
-          experience.
+          Here are some of my recent projects showcasing real-world development and design skills.
         </p>
       </div>
 
-      {/* Projects Grid (responsive) */}
-      <div className="relative">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 px-6 pt-4 pb-4">
-          {projects.map((project, index) => (
-            <div
-              key={index}
-              className={
-                `w-full bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition overflow-hidden`
-              }
-            >
-              {/* Project Image */}
+      {/* Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 px-6">
+
+        {projects.map((project, index) => (
+          <div
+            key={index}
+            className="bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 overflow-hidden group"
+          >
+            {/* Image */}
+            <div className="overflow-hidden">
               <img
                 src={project.image}
                 alt={project.title}
-                className="h-40 sm:h-48 w-full object-cover"
+                className="h-48 w-full object-cover group-hover:scale-105 transition duration-300"
               />
+            </div>
 
-              {/* Card Content */}
-              <div className="p-6">
-                <h3 className="font-semibold text-gray-800 mb-2">
-                  {project.title}
-                </h3>
+            {/* Content */}
+            <div className="p-6">
 
-                <p className="text-sm text-gray-500 mb-4">
-                  {project.description}
+              {/* Title */}
+              <h3 className="text-lg font-semibold text-gray-800 mb-2">
+                {project.title}
+              </h3>
+
+              {/* Description */}
+              <p className="text-sm text-gray-500 mb-4 leading-relaxed">
+                {project.description}
+              </p>
+
+              {/* Tech Stack */}
+              <div className="mb-4">
+                <p className="text-xs font-semibold text-gray-600 mb-2">
+                  Tech Stack:
                 </p>
 
-                {/* Tech Stack */}
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.tech.map((item, i) => (
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    ...project.techStack.frontend,
+                    ...project.techStack.backend,
+                    ...project.techStack.database,
+                    ...project.techStack.auth,
+                  ].map((tech, i) => (
                     <span
                       key={i}
                       className="text-xs px-3 py-1 rounded-full bg-indigo-50 text-indigo-600"
                     >
-                      {item}
+                      {tech}
                     </span>
                   ))}
                 </div>
-
-                {/* Action Links (stack on mobile) */}
-                <div className="flex flex-col sm:flex-row gap-3">
-                  {project.code && (
-                    <a
-                      href={project.code}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2 text-sm rounded-lg border border-indigo-500 text-indigo-600 hover:bg-indigo-50 transition"
-                    >
-                      <Github size={16} />
-                      <span>Code</span>
-                    </a>
-                  )}
-
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2 text-sm rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 transition"
-                    >
-                      <ExternalLink size={16} />
-                      <span>Demo</span>
-                    </a>
-                  )}
-                </div>
               </div>
+
+              {/* Features */}
+              <div className="mb-6">
+                <p className="text-xs font-semibold text-gray-600 mb-2">
+                  Key Features:
+                </p>
+
+                <ul className="text-xs text-gray-500 space-y-1">
+                  {project.features.map((feature, i) => (
+                    <li key={i}>• {feature}</li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Buttons */}
+              <div className="flex gap-3">
+                {project.code && (
+                  <a
+                    href={project.code}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 px-4 py-2 text-sm rounded-lg border border-indigo-500 text-indigo-600 hover:bg-indigo-50 transition"
+                  >
+                    <Github size={16} />
+                    Code
+                  </a>
+                )}
+
+                {project.demo && (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 px-4 py-2 text-sm rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 transition"
+                  >
+                    <ExternalLink size={16} />
+                    Demo
+                  </a>
+                )}
+              </div>
+
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
 
       </div>
-
     </section>
   );
 };

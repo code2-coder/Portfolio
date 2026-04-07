@@ -4,21 +4,17 @@ const certifications = [
   {
     title: "Java Full Stack Development",
     org: "ExcelR Edtech Pvt Ltd",
-    year: "2025",
+    year: "2026",
     tags: ["Java", "Spring Boot", "React", "MySQL", "REST APIs"],
+    link: "#",
   },
-  // {
-  //   title: "Advanced JavaScript",
-  //   org: "Online Platform",
-  //   year: "2021",
-  //   tags: ["ES6+", "Async/Await", "Promises", "DOM"],
-  // },
-  // {
-  //   title: "React & Redux",
-  //   org: "Certification Authority",
-  //   year: "2022",
-  //   tags: ["React", "Redux", "Hooks", "State Management"],
-  // },
+  {
+    title: "MERN Stack Development",
+    org: "udemy",
+    year: "2026",
+    tags: ["MongoDB", "Express.js", "React","Redux-toolkit", "Node.js"],
+    link: "https://www.udemy.com/certificate/UC-e4216d07-70e3-4c50-aaba-d4a067275fd5/",
+  },
 ];
 
 const Certifications = () => {

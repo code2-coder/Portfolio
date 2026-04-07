@@ -11,7 +11,7 @@ const Landing = () => {
         </div>
         <div className="">
           <p className="text-3xl text-gray-700">
-            Full Stack Developer & UI/UX Designer
+            Full Stack Developer | React | Node.js | Express | MongoDB
           </p>
         </div>
         <div className="items-center text-center max-w-[820px]">
