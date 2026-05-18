@@ -1,20 +1,29 @@
-import React, { useState } from "react";
-import { Menu, X } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 
 const Navi = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [darkMode]);
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <div className="w-full sticky top-0 z-50 bg-white/60 backdrop-blur-md supports-[backdrop-filter]:bg-white/60 transition-all duration-300">
+    <div className="w-full sticky top-0 z-50 bg-white/60 backdrop-blur-md supports-[backdrop-filter]:bg-white/60 dark:bg-slate-900/60 dark:text-white transition-all duration-300">
       
       {/* Navbar */}
-      <div className="flex justify-between px-8 h-16 items-center shadow-md">
+      <div className="flex justify-between px-8 h-16 items-center shadow-md dark:shadow-slate-800">
         
         {/* Logo */}
-        <a href="#home">
+        <a href="/#home">
           <h2 className="bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent text-2xl font-bold">
             Vaibhav Pawar
           </h2>
@@ -26,8 +35,8 @@ const Navi = () => {
             {["home", "about", "projects", "skills", "education", "contact"].map((item) => (
               <li key={item}>
                 <a
-                  href={`#${item}`}
-                  className="relative inline-block text-gray-800
+                  href={`/#${item}`}
+                  className="relative inline-block text-gray-800 dark:text-white
                   hover:bg-gradient-to-r hover:from-purple-600 hover:to-blue-600
                   hover:bg-clip-text hover:text-transparent
                   after:absolute after:left-0 after:-bottom-1
@@ -43,22 +52,34 @@ const Navi = () => {
           </ul>
         </div>
 
-        {/* Mobile Button */}
-        <div className="md:hidden">
+        {/* Right side items (Toggle & Mobile Menu Button) */}
+        <div className="flex items-center gap-4">
+          {/* Dark Mode Toggle */}
           <button
-            onClick={toggleMenu}
-            aria-label="Toggle menu"
-            aria-expanded={isMenuOpen}
-            className="text-gray-800 hover:text-purple-600 transition-colors duration-300"
+            onClick={() => setDarkMode(!darkMode)}
+            className="text-gray-800 dark:text-white hover:text-purple-600 dark:hover:text-purple-400 transition-colors duration-300"
+            aria-label="Toggle dark mode"
           >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {darkMode ? <Sun size={24} /> : <Moon size={24} />}
           </button>
+
+          {/* Mobile Button */}
+          <div className="md:hidden">
+            <button
+              onClick={toggleMenu}
+              aria-label="Toggle menu"
+              aria-expanded={isMenuOpen}
+              className="text-gray-800 dark:text-white hover:text-purple-600 transition-colors duration-300"
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Mobile Menu (Animated) */}
       <div
-        className={`md:hidden absolute top-full left-0 right-0 bg-white/95 backdrop-blur-md shadow-lg border-t transform transition-all duration-300 ${
+        className={`md:hidden absolute top-full left-0 right-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-lg border-t dark:border-slate-800 transform transition-all duration-300 ${
           isMenuOpen
             ? "opacity-100 translate-y-0"
             : "opacity-0 -translate-y-4 pointer-events-none"
@@ -68,9 +89,9 @@ const Navi = () => {
           {["home", "about", "projects", "skills", "education", "contact"].map((item) => (
             <li key={item}>
               <a
-                href={`#${item}`}
+                href={`/#${item}`}
                 onClick={closeMenu}
-                className="block py-2 text-gray-800 hover:text-purple-600 transition-colors duration-300 capitalize"
+                className="block py-2 text-gray-800 dark:text-white hover:text-purple-600 transition-colors duration-300 capitalize"
               >
                 {item}
               </a>
